@@ -301,10 +301,10 @@ setSDMXServiceProviders <- function(){ # nocov start
   NBB <- SDMXServiceProvider(
     agencyId = "NBB", name = "National Bank of Belgium",
     scale = "national", country = "BEL",
-    builder = SDMXDotStatRequestBuilder(
-      regUrl = "https://stat.nbb.be/RestSDMX/sdmx.ashx",
-      repoUrl = "https://stat.nbb.be/RestSDMX/sdmx.ashx",
-      unsupportedResources = list("dataflow")
+    builder = SDMXREST21RequestBuilder(
+      regUrl = "https://nsidisseminate-stat.nbb.be/rest",
+      repoUrl = "https://nsidisseminate-stat.nbb.be/rest",
+      compliant = TRUE
     )
   )
   
