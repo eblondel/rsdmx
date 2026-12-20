@@ -496,10 +496,19 @@ test_that("ABS - data",{
 #NBB (Belgium)
 #-------------
 
+#-> dataflow
+test_that("NBB - dataflow",{
+  testthat::skip_on_cran()
+  sdmx <- readSDMX(providerId = "NBB", resource = "dataflow")
+  if(!is.null(sdmx)){
+    expect_is(sdmx, "SDMXDataFlows")
+  }
+})
+
 #-> datastructure
 test_that("NBB - datastructure",{
   testthat::skip_on_cran()
-  sdmx <- readSDMX(providerId = "NBB", resource = "datastructure", resourceId = "QNA")
+  sdmx <- readSDMX(providerId = "NBB", resource = "datastructure", resourceId = "DS_AGREED_WAGES")
   if(!is.null(sdmx)){
     expect_is(sdmx, "SDMXDataStructureDefinition")
   }
@@ -509,10 +518,11 @@ test_that("NBB - datastructure",{
 test_that("NBB - data",{
   testthat::skip_on_cran()
   sdmx <- readSDMX(providerId = "NBB", resource = "data",
-                   flowRef = "QNA", key = "all", key.mode = "SDMX",
-                   start = "2000", end = "2015")
+                   flowRef = "DF_AGREED_WAGES", key = "all", key.mode = "SDMX",
+                   start = "2023", end = "2024")
   if(!is.null(sdmx)){
-    expect_is(sdmx, "SDMXMessageGroup")
+    expect_is(sdmx, "SDMXGenericData")
+    expect_gt(nrow(as.data.frame(sdmx)), 0)
   }
 })
 
